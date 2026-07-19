@@ -1,5 +1,11 @@
 # Changes
 
+## [0.4.0](https://github.com/prantlf/v-pcre/compare/v0.3.2...v0.4.0) (2026-07-19)
+
+### Features
+
+* Adapt to breaking changes in V I ([ffbdeea](https://github.com/prantlf/v-pcre/commit/ffbdeeaf1358218a86f4a51832db6f7bfe1bc744))
+
 ## [0.3.2](https://github.com/prantlf/v-pcre/compare/v0.3.1...v0.3.2) (2025-07-31)
 
 ### Bug Fixes
