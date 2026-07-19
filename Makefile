@@ -8,4 +8,4 @@ test:
 	v -enable-globals test .
 
 clean:
-	rm -rf src/*_test src/*.dSYM
+	rm -rf *_test *.dSYM

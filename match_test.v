@@ -40,7 +40,7 @@ fn test_text() {
 	m := Match{
 		offsets: [1, 3, 1, 2, -1, -1, 0, 0]
 	}
-	if _, _ := m.group_text('abc', -1) {
+	if _ := m.group_text('abc', -1) {
 		assert false
 	}
 	assert m.group_text('abc', 0)? == 'bc'

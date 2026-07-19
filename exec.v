@@ -38,8 +38,7 @@ pub fn (r &RegEx) exec_within(subject string, start int, end int, options int) !
 pub fn (r &RegEx) exec_within_nochk(subject string, start int, end int, options int) !Match {
 	offsetcount := (r.captures + 1) * 3
 	offsets := []int{len: offsetcount}
-	code := C.pcre_exec(r.re, r.extra, subject.str, end, start, options, offsets.data,
-		offsetcount)
+	code := C.pcre_exec(r.re, r.extra, subject.str, end, start, options, offsets.data, offsetcount)
 	return if code == C.PCRE_ERROR_NOMATCH {
 		NoMatch{}
 	} else if code == C.PCRE_ERROR_PARTIAL {
