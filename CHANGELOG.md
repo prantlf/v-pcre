@@ -1,5 +1,11 @@
 # Changes
 
+## [0.4.1](https://github.com/prantlf/v-pcre/compare/v0.4.0...v0.4.1) (2026-07-20)
+
+### Bug Fixes
+
+* Replace VROOT with VMODROOT in c.v ([4bbfab8](https://github.com/prantlf/v-pcre/commit/4bbfab8822553c59015f2d71acc3c7f5550cc085))
+
 ## [0.4.0](https://github.com/prantlf/v-pcre/compare/v0.3.2...v0.4.0) (2026-07-19)
 
 ### Features
