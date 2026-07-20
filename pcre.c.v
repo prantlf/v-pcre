@@ -1,26 +1,26 @@
 module pcre
 
 #flag -D PCRE_STATIC
-#flag -I @VROOT/libpcre
-#flag @VROOT/libpcre/pcre_byte_order.c
-#flag @VROOT/libpcre/pcre_chartables.c
-#flag @VROOT/libpcre/pcre_char_class.c
-#flag @VROOT/libpcre/pcre_compile.c
-#flag @VROOT/libpcre/pcre_config.c
-#flag @VROOT/libpcre/pcre_exec.c
-#flag @VROOT/libpcre/pcre_fullinfo.c
-#flag @VROOT/libpcre/pcre_get.c
-#flag @VROOT/libpcre/pcre_globals.c
-#flag @VROOT/libpcre/pcre_maketables.c
-#flag @VROOT/libpcre/pcre_newline.c
-#flag @VROOT/libpcre/pcre_ord2utf8.c
-#flag @VROOT/libpcre/pcre_refcount.c
-#flag @VROOT/libpcre/pcre_string_utils.c
-#flag @VROOT/libpcre/pcre_study.c
-#flag @VROOT/libpcre/pcre_tables.c
-#flag @VROOT/libpcre/pcre_ucd.c
-#flag @VROOT/libpcre/pcre_valid_utf8.c
-#flag @VROOT/libpcre/pcre_xclass.c
+#flag -I @VMODROOT/libpcre
+#flag @VMODROOT/libpcre/pcre_byte_order.c
+#flag @VMODROOT/libpcre/pcre_chartables.c
+#flag @VMODROOT/libpcre/pcre_char_class.c
+#flag @VMODROOT/libpcre/pcre_compile.c
+#flag @VMODROOT/libpcre/pcre_config.c
+#flag @VMODROOT/libpcre/pcre_exec.c
+#flag @VMODROOT/libpcre/pcre_fullinfo.c
+#flag @VMODROOT/libpcre/pcre_get.c
+#flag @VMODROOT/libpcre/pcre_globals.c
+#flag @VMODROOT/libpcre/pcre_maketables.c
+#flag @VMODROOT/libpcre/pcre_newline.c
+#flag @VMODROOT/libpcre/pcre_ord2utf8.c
+#flag @VMODROOT/libpcre/pcre_refcount.c
+#flag @VMODROOT/libpcre/pcre_string_utils.c
+#flag @VMODROOT/libpcre/pcre_study.c
+#flag @VMODROOT/libpcre/pcre_tables.c
+#flag @VMODROOT/libpcre/pcre_ucd.c
+#flag @VMODROOT/libpcre/pcre_valid_utf8.c
+#flag @VMODROOT/libpcre/pcre_xclass.c
 #include <limits.h>
 #include "pcre.h"
 // #include "config.h"
