@@ -83,13 +83,13 @@ pub fn (r &RegEx) starts_with_within_nochk(s string, at int, stop int, opt int) 
 	offsetcount := (r.captures + 1) * 3
 	offsets := []int{len: offsetcount}
 	code := C.pcre_exec(r.re, r.extra, s.str, stop, at, opt, offsets.data, offsetcount)
-	return if code == C.PCRE_ERROR_NOMATCH {
-		false
-	} else if code <= 0 {
-		fail_exec(code)
-	} else {
-		offsets[0] == at
+	if code == C.PCRE_ERROR_NOMATCH {
+		return false
 	}
+	if code <= 0 {
+		return fail_exec(code)
+	}
+	return offsets[0] == at
 }
 
 @[inline]
@@ -147,13 +147,13 @@ pub fn (r &RegEx) index_range_within_nochk(s string, start int, stop int, opt in
 	offsetcount := (r.captures + 1) * 3
 	offsets := []int{len: offsetcount}
 	code := C.pcre_exec(r.re, r.extra, s.str, stop, start, opt, offsets.data, offsetcount)
-	return if code == C.PCRE_ERROR_NOMATCH {
-		-1, -1
-	} else if code <= 0 {
-		fail_exec(code)
-	} else {
-		offsets[0], offsets[1]
+	if code == C.PCRE_ERROR_NOMATCH {
+		return -1, -1
 	}
+	if code <= 0 {
+		return fail_exec(code)
+	}
+	return offsets[0], offsets[1]
 }
 
 @[inline]

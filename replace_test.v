@@ -1,22 +1,22 @@
 module pcre
 
 __global (
-	re     = &RegEx(unsafe { nil })
-	re_grp = &RegEx(unsafe { nil })
+	re_test = &RegEx(unsafe { nil })
+	re_grp  = &RegEx(unsafe { nil })
 )
 
 fn testsuite_begin() {
-	re = pcre_compile('a', 0)!
+	re_test = pcre_compile('a', 0)!
 	re_grp = pcre_compile('a(\\w)', 0)!
 }
 
 fn testsuite_end() {
-	re.free()
+	re_test.free()
 	re_grp.free()
 }
 
 fn test_replace_empty() {
-	re.replace('', 'c', 0) or {
+	re_test.replace('', 'c', 0) or {
 		assert err is NoMatch
 		return
 	}
@@ -24,7 +24,7 @@ fn test_replace_empty() {
 }
 
 fn test_replace_no() {
-	re.replace('b', 'c', 0) or {
+	re_test.replace('b', 'c', 0) or {
 		assert err is NoMatch
 		return
 	}
@@ -32,7 +32,7 @@ fn test_replace_no() {
 }
 
 fn test_replace_same() {
-	re.replace('a', 'a', 0) or {
+	re_test.replace('a', 'a', 0) or {
 		assert err is NoReplace
 		return
 	}
@@ -48,27 +48,27 @@ fn test_replace_only_one_same() {
 }
 
 fn test_replace_yes() {
-	assert re.replace('a', 'c', 0)! == 'c'
+	assert re_test.replace('a', 'c', 0)! == 'c'
 }
 
 fn test_replace_after() {
-	assert re.replace('ba', 'c', 0)! == 'bc'
+	assert re_test.replace('ba', 'c', 0)! == 'bc'
 }
 
 fn test_replace_before() {
-	assert re.replace('ab', 'c', 0)! == 'cb'
+	assert re_test.replace('ab', 'c', 0)! == 'cb'
 }
 
 fn test_replace_two() {
-	assert re.replace('aa', 'c', 0)! == 'cc'
+	assert re_test.replace('aa', 'c', 0)! == 'cc'
 }
 
 fn test_replace_between() {
-	assert re.replace('babab', 'c', 0)! == 'bcbcb'
+	assert re_test.replace('babab', 'c', 0)! == 'bcbcb'
 }
 
 fn test_replace_first_empty() {
-	re.replace_first('', 'c', 0) or {
+	re_test.replace_first('', 'c', 0) or {
 		assert err is NoMatch
 		return
 	}
@@ -76,7 +76,7 @@ fn test_replace_first_empty() {
 }
 
 fn test_replace_first_no() {
-	re.replace_first('b', 'c', 0) or {
+	re_test.replace_first('b', 'c', 0) or {
 		assert err is NoMatch
 		return
 	}
@@ -84,7 +84,7 @@ fn test_replace_first_no() {
 }
 
 fn test_replace_first_same() {
-	re.replace_first('a', 'a', 0) or {
+	re_test.replace_first('a', 'a', 0) or {
 		assert err is NoReplace
 		return
 	}
@@ -92,19 +92,19 @@ fn test_replace_first_same() {
 }
 
 fn test_replace_first_yes() {
-	assert re.replace_first('a', 'c', 0)! == 'c'
+	assert re_test.replace_first('a', 'c', 0)! == 'c'
 }
 
 fn test_replace_first_after() {
-	assert re.replace_first('ba', 'c', 0)! == 'bc'
+	assert re_test.replace_first('ba', 'c', 0)! == 'bc'
 }
 
 fn test_replace_first_before() {
-	assert re.replace_first('ab', 'c', 0)! == 'cb'
+	assert re_test.replace_first('ab', 'c', 0)! == 'cb'
 }
 
 fn test_replace_first_only() {
-	assert re.replace_first('aa', 'c', 0)! == 'ca'
+	assert re_test.replace_first('aa', 'c', 0)! == 'ca'
 }
 
 fn test_replace_plain() {
