@@ -1,5 +1,11 @@
 # Changes
 
+## [0.4.2](https://github.com/prantlf/v-pcre/compare/v0.4.1...v0.4.2) (2026-12-15)
+
+### Bug Fixes
+
+* Work around new bugs in V compiler ([07db65d](https://github.com/prantlf/v-pcre/commit/07db65dcef7656e9e17e7818e3d61d5923090137))
+
 ## [0.4.1](https://github.com/prantlf/v-pcre/compare/v0.4.0...v0.4.1) (2026-07-20)
 
 ### Bug Fixes
